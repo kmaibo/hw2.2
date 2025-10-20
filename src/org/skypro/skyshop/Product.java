@@ -1,28 +1,22 @@
 package org.skypro.skyshop;
 
-public class Product {
-    private String nameProduct;
-    private int price;
+public abstract class Product {
+    protected String name;
 
-
-    public Product(String name, int priceProduct) {
-        this.nameProduct = name;
-        this.price = priceProduct;
+    public Product(String name) {
+        this.name = name;
     }
 
     public String getName() {
-        return nameProduct;
+        return name;
     }
 
-    public int getPrice() {
-        return price;
-    }
+    public abstract int getPrice();
 
-    public String toString() {
-        return "Product: " + nameProduct + ". Price: " + price;
-    }
+    public abstract boolean isSpecial();
 
-
+    public abstract String toString();
 }
+
 
 

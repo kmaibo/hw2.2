@@ -1,56 +1,28 @@
 package org.skypro.skyshop;
 
-public class ProductBasket {
-    private Product[] products = new Product[5];
-    private int size = 0;
-    Product product;
+import java.util.ArrayList;
+import java.util.List;
 
+public class ProductBasket {
+    private List<Product> products = new ArrayList<>();
 
     public void addProduct(Product product) {
-        if (size >= 5) {
-            System.out.println("Невозможно добавить продукт");
-            return;
-        }
-        products[size++] = product;
+        products.add(product);
     }
 
+    public void printContent() {
+        double total = 0;
+        int specialCount = 0;
 
-    public int getTotalCost() {
-        int total = 0;
-        for (int i = 0; i < size; i++) {
-            total += products[i].getPrice();
-        }
-        return total;
-    }
-
-
-    public void printBasket() {
-        if (size == 0) {
-            System.out.println("в корзине пусто");
-            return;
-        }
-
-        for (int i = 0; i < size; i++) {
-            System.out.println(products[i].getName() + ": " + products[i].getPrice());
-        }
-        System.out.println("Итого: " + getTotalCost());
-    }
-
-
-    public boolean hasProduct(String name) {
-        for (int i = 0; i < size; i++) {
-            if (products[i].getName().equals(name)) {
-                return true;
+        for (Product product : products) {
+            System.out.println(product.toString());
+            total += product.getPrice();
+            if (product.isSpecial()) {
+                specialCount++;
             }
         }
-        return false;
-    }
 
-
-    public void clearBasket() {
-        for (int i = 0; i < size; i++) {
-            products[i] = null;
-        }
-        size = 0;
+        System.out.println("Итого: " + total);
+        System.out.println("Специальных товаров: " + specialCount);
     }
 }

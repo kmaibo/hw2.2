@@ -2,32 +2,42 @@ package org.skypro.skyshop;
 
 public class App {
     public static void main(String[] args) {
-        ProductBasket basket = new ProductBasket();
+        ProductBasket bucket = new ProductBasket();
 
-        Product apple = new Product("Яблоко", 50);
-        Product banana = new Product("Банан", 30);
-        Product orange = new Product("Апельсин", 40);
-        Product pear = new Product("Груша", 60);
-        Product grape = new Product("Виноград", 70);
-        Product melon = new Product("Арбуз", 200);
+        SimpleProduct product1 = new SimpleProduct("Товар 1", 100);
+        DiscountedProduct product2 = new DiscountedProduct("Товар со скидкой", 200, 15);
+        FixPriceProduct product3 = new FixPriceProduct("Товар по акции");
 
-        basket.addProduct(apple);
-        basket.addProduct(banana);
-        basket.addProduct(orange);
-        basket.addProduct(pear);
-        basket.addProduct(grape);
+        bucket.addProduct(product1);
+        bucket.addProduct(product2);
+        bucket.addProduct(product3);
 
-        basket.printBasket();
+        SearchEngine engine = new SearchEngine(10);
 
-        System.out.println("Общая стоимость: " + basket.getTotalCost());
+        engine.add(product1);
+        engine.add(product2);
+        engine.add(product3);
 
-        System.out.println("Есть ли яблоко? " + basket.hasProduct("Яблоко"));
-        System.out.println("Есть ли арбуз? " + basket.hasProduct("Арбуз"));
+        engine.add(new Article("Обзор товаров", "В нашем магазине много интересных товаров"));
+        engine.add(new Article("Скидки сезона", "Узнайте о текущих скидках на товары"));
 
-        basket.clearBasket();
+        System.out.println("Поиск по запросу 'товар':");
+        Searchable[] results = engine.search("товар");
+        for (Searchable result : results) {
+            if (result != null) {
+                System.out.println(result.getStringRepresentation());
+            }
+        }
 
-        basket.printBasket();
-        System.out.println("Общая стоимость пустой корзины: " + basket.getTotalCost());
-        System.out.println("Есть ли яблоко в пустой корзине? " + basket.hasProduct("Яблоко"));
+        System.out.println("Поиск по запросу 'скидки':");
+        results = engine.search("скидки");
+        for (Searchable result : results) {
+            if (result != null) {
+                System.out.println(result.getStringRepresentation());
+            }
+        }
+
+        bucket.printContent();
     }
 }
+

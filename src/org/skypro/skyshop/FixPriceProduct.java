@@ -7,12 +7,12 @@ public class FixPriceProduct extends Product {
         super(name);
     }
 
-    @Override
+//    @Override
     public int getPrice() {
         return FIXED_PRICE;
     }
 
-    @Override
+//    @Override
     public boolean isSpecial() {
         return true;
     }

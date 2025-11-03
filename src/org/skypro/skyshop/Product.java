@@ -4,6 +4,9 @@ public abstract class Product implements Searchable {
     protected String name;
 
     public Product(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Название продукта не может быть null или пустым (включая пробелы)");
+        }
         this.name = name;
     }
 

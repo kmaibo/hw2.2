@@ -23,7 +23,6 @@ public class ProductBasket {
                 specialCount++;
             }
         }
-
         System.out.println("Итого: " + total);
         System.out.println("Специальных товаров: " + specialCount);
     }

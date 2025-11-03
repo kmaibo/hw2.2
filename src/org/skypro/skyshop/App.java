@@ -4,40 +4,51 @@ public class App {
     public static void main(String[] args) {
         ProductBasket bucket = new ProductBasket();
 
-        SimpleProduct product1 = new SimpleProduct("Товар 1", 100);
-        DiscountedProduct product2 = new DiscountedProduct("Товар со скидкой", 200, 15);
-        FixPriceProduct product3 = new FixPriceProduct("Товар по акции");
-
-        bucket.addProduct(product1);
-        bucket.addProduct(product2);
-        bucket.addProduct(product3);
-
-        SearchEngine engine = new SearchEngine(10);
-
-        engine.add(product1);
-        engine.add(product2);
-        engine.add(product3);
-
-        engine.add(new Article("Обзор товаров", "В нашем магазине много интересных товаров"));
-        engine.add(new Article("Скидки сезона", "Узнайте о текущих скидках на товары"));
-
-        System.out.println("Поиск по запросу 'товар':");
-        Searchable[] results = engine.search("товар");
-        for (Searchable result : results) {
-            if (result != null) {
-                System.out.println(result.getStringRepresentation());
-            }
+        try {
+            SimpleProduct product1 = new SimpleProduct("", 100);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
         }
 
-        System.out.println("Поиск по запросу 'скидки':");
-        results = engine.search("скидки");
-        for (Searchable result : results) {
-            if (result != null) {
-                System.out.println(result.getStringRepresentation());
-            }
+        try {
+            SimpleProduct product2 = new SimpleProduct("Товар", 0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
         }
 
-        bucket.printContent();
+        try {
+            DiscountedProduct product3 = new DiscountedProduct("Скидка", 200, 150);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+
+        try {
+            SimpleProduct validProduct = new SimpleProduct("Ноутбук", 50000);
+            System.out.println("Создан продукт: " + validProduct.getName());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+
+        SearchEngine engine = new SearchEngine(5);
+
+        engine.add(new SimpleProduct("Смартфон Apple iPhone", 70000));
+        engine.add(new DiscountedProduct("Ноутбук Lenovo со скидкой", 80000, 15));
+        engine.add(new SimpleProduct("Чехол для смартфона", 990));
+        engine.add(new DiscountedProduct("Смартфон Xiaomi Redmi Note 12", 19990, 10));
+
+        try {
+            Searchable result = engine.findBestMatch("смартфон");
+            System.out.println("Лучший результат: " + result.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Ошибка поиска: " + e.getMessage());
+        }
+
+        try {
+            Searchable result = engine.findBestMatch("ноутбук");
+            System.out.println("Лучший результат: " + result.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Ошибка поиска: " + e.getMessage());
+        }
     }
 }
 

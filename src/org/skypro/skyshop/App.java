@@ -2,32 +2,53 @@ package org.skypro.skyshop;
 
 public class App {
     public static void main(String[] args) {
-        ProductBasket basket = new ProductBasket();
+        ProductBasket bucket = new ProductBasket();
 
-        Product apple = new Product("Яблоко", 50);
-        Product banana = new Product("Банан", 30);
-        Product orange = new Product("Апельсин", 40);
-        Product pear = new Product("Груша", 60);
-        Product grape = new Product("Виноград", 70);
-        Product melon = new Product("Арбуз", 200);
+        try {
+            SimpleProduct product1 = new SimpleProduct("", 100);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
 
-        basket.addProduct(apple);
-        basket.addProduct(banana);
-        basket.addProduct(orange);
-        basket.addProduct(pear);
-        basket.addProduct(grape);
+        try {
+            SimpleProduct product2 = new SimpleProduct("Товар", 0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
 
-        basket.printBasket();
+        try {
+            DiscountedProduct product3 = new DiscountedProduct("Скидка", 200, 150);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
 
-        System.out.println("Общая стоимость: " + basket.getTotalCost());
+        try {
+            SimpleProduct validProduct = new SimpleProduct("Ноутбук", 50000);
+            System.out.println("Создан продукт: " + validProduct.getName());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
 
-        System.out.println("Есть ли яблоко? " + basket.hasProduct("Яблоко"));
-        System.out.println("Есть ли арбуз? " + basket.hasProduct("Арбуз"));
+        SearchEngine engine = new SearchEngine(5);
 
-        basket.clearBasket();
+        engine.add(new SimpleProduct("Смартфон Apple iPhone", 70000));
+        engine.add(new DiscountedProduct("Ноутбук Lenovo со скидкой", 80000, 15));
+        engine.add(new SimpleProduct("Чехол для смартфона", 990));
+        engine.add(new DiscountedProduct("Смартфон Xiaomi Redmi Note 12", 19990, 10));
 
-        basket.printBasket();
-        System.out.println("Общая стоимость пустой корзины: " + basket.getTotalCost());
-        System.out.println("Есть ли яблоко в пустой корзине? " + basket.hasProduct("Яблоко"));
+        try {
+            Searchable result = engine.findBestMatch("смартфон");
+            System.out.println("Лучший результат: " + result.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Ошибка поиска: " + e.getMessage());
+        }
+
+        try {
+            Searchable result = engine.findBestMatch("ноутбук");
+            System.out.println("Лучший результат: " + result.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Ошибка поиска: " + e.getMessage());
+        }
     }
 }
+

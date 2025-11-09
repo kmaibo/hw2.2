@@ -1,5 +1,10 @@
 package org.skypro.skyshop;
 
+import org.skypro.skyshop.basket.ProductBasket;
+import org.skypro.skyshop.product.Product;
+import org.skypro.skyshop.product.SimpleProduct;
+import org.skypro.skyshop.search.SearchEngine;
+
 import java.util.List;
 
 public class App {
@@ -15,12 +20,14 @@ public class App {
 
         System.out.println("Удалённые продукты:");
         if (removedApples.isEmpty()) {
-            System.out.println("Список пуст");
-        } else {
             for (Product p : removedApples) {
                 System.out.println(p);
+                System.out.println("Список пуст");
             }
-        }
+        } else {
+                System.out.println("Список пуст");
+            }
+
 
         basket.printContent();
 
@@ -48,11 +55,11 @@ public class App {
 
         System.out.println("Результаты поиска по запросу 'Яблоко':");
         if (searchResults.isEmpty()) {
-            System.out.println("Ничего не найдено");
-        } else {
             for (Product p : searchResults) {
                 System.out.println(p);
             }
+        } else {
+            System.out.println("Ничего не найдено");
         }
     }
 }

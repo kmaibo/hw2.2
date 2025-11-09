@@ -1,4 +1,6 @@
-package org.skypro.skyshop;
+package org.skypro.skyshop.product;
+
+import org.skypro.skyshop.search.Searchable;
 
 public abstract class Product implements Searchable {
     protected String name;

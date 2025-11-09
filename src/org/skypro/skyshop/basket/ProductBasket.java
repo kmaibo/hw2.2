@@ -1,4 +1,6 @@
-package org.skypro.skyshop;
+package org.skypro.skyshop.basket;
+
+import org.skypro.skyshop.product.Product;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,61 +1,58 @@
 package org.skypro.skyshop;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class SearchEngine {
-    private final Searchable[] searchableItems;
-    private int currentSize = 0;
+    private  List<Product> catalog; // массив
+    private int currentSize = 0;  // переменная счетчик
 
     public SearchEngine(int capacity) {
-        this.searchableItems = new Searchable[capacity];
+        this.catalog = new ArrayList<>();
     }
 
-    public void add(Searchable item) {
-        if (currentSize < searchableItems.length) {
-            searchableItems[currentSize++] = item;
-        }
+    public void add(Product product) {
+        catalog.add(product);
     }
 
-    public Searchable[] search(String query) {
-        Searchable[] results = new Searchable[5];
-        int foundCount = 0;
+    public List<Product> search(String query) {
+        List<Product>results = new ArrayList<>();
 
-        for (Searchable item : searchableItems) {
-            if (item != null && item.getSearchTerm().toLowerCase().contains(query.toLowerCase())) {
-                results[foundCount++] = item;
-                if (foundCount == 5) {
-                    break;
-                }
+        for (Product prod : catalog) {
+            if (prod.getName().toLowerCase().contains(query.toLowerCase())) {
+                results.add(prod);
             }
         }
         return results;
     }
 
-    public Searchable findBestMatch(String search) throws BestResultNotFound {
-        if (search == null || search.trim().isEmpty()) {
-            throw new BestResultNotFound("Поисковый запрос не может быть пустым");
-        }
-
-        Searchable bestMatch = null;
-        int maxCount = 0;
-
-        for (Searchable item : searchableItems) {
-            if (item == null) continue;
-
-            String term = item.getSearchTerm().toLowerCase();
-            String query = search.toLowerCase();
-
-            int count = countOccurrences(term, query);
-            if (count > maxCount) {
-                maxCount = count;
-                bestMatch = item;
-            }
-        }
-
-        if (bestMatch == null) {
-            throw new BestResultNotFound("Не найдено подходящего результата для запроса: '" + search + "'");
-        }
-
-        return bestMatch;
-    }
+//    public Searchable findBestMatch(String search) throws BestResultNotFound {
+//        if (search == null || search.trim().isEmpty()) {
+//            throw new BestResultNotFound("Поисковый запрос не может быть пустым");
+//        }
+//
+//        Searchable bestMatch = null;
+//        int maxCount = 0;
+//
+//        for (Searchable item : searchableItems) {
+//            if (item == null) continue;
+//
+//            String term = item.getSearchTerm().toLowerCase();
+//            String query = search.toLowerCase();
+//
+//            int count = countOccurrences(term, query);
+//            if (count > maxCount) {
+//                maxCount = count;
+//                bestMatch = item;
+//            }
+//        }
+//
+//        if (bestMatch == null) {
+//            throw new BestResultNotFound("Не найдено подходящего результата для запроса: '" + search + "'");
+//        }
+//
+//        return bestMatch;
+//    }
 
     // Вспомогательный метод для подсчёта вхождений подстроки
     private int countOccurrences(String text, String sub) {

@@ -1,53 +1,58 @@
 package org.skypro.skyshop;
 
+import java.util.List;
+
 public class App {
     public static void main(String[] args) {
-        ProductBasket bucket = new ProductBasket();
+        ProductBasket basket = new ProductBasket();
 
-        try {
-            SimpleProduct product1 = new SimpleProduct("", 100);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Ошибка: " + e.getMessage());
+        basket.addProduct(new SimpleProduct("Яблоко", 50));
+        basket.addProduct(new SimpleProduct("Банан", 30));
+
+        basket.printContent();
+
+        List<Product> removedApples = basket.removeProductsByName("Яблоко");
+
+        System.out.println("Удалённые продукты:");
+        if (removedApples.isEmpty()) {
+            System.out.println("Список пуст");
+        } else {
+            for (Product p : removedApples) {
+                System.out.println(p);
+            }
         }
 
-        try {
-            SimpleProduct product2 = new SimpleProduct("Товар", 0);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Ошибка: " + e.getMessage());
+        basket.printContent();
+
+        List<Product> removedOranges = basket.removeProductsByName("Апельсин");
+
+        System.out.println("Попытка удалить апельсины:");
+        if (removedOranges.isEmpty()) {
+            System.out.println("Список пуст");
+        } else {
+            for (Product p : removedOranges) {
+                System.out.println(p);
+            }
         }
 
-        try {
-            DiscountedProduct product3 = new DiscountedProduct("Скидка", 200, 150);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Ошибка: " + e.getMessage());
-        }
+        System.out.println("Содержимое корзины после попытки удаления апельсинов:");
+        basket.printContent();
 
-        try {
-            SimpleProduct validProduct = new SimpleProduct("Ноутбук", 50000);
-            System.out.println("Создан продукт: " + validProduct.getName());
-        } catch (IllegalArgumentException e) {
-            System.out.println("Ошибка: " + e.getMessage());
-        }
+        System.out.println("--- Поиск продуктов ---");
+        SearchEngine searchEngine = new SearchEngine(10);
 
-        SearchEngine engine = new SearchEngine(5);
+        searchEngine.add(new SimpleProduct("Яблоко красное", 60));
+        searchEngine.add(new SimpleProduct("Апельсин", 80));
 
-        engine.add(new SimpleProduct("Смартфон Apple iPhone", 70000));
-        engine.add(new DiscountedProduct("Ноутбук Lenovo со скидкой", 80000, 15));
-        engine.add(new SimpleProduct("Чехол для смартфона", 990));
-        engine.add(new DiscountedProduct("Смартфон Xiaomi Redmi Note 12", 19990, 10));
+        List<Product> searchResults = searchEngine.search("Яблоко");
 
-        try {
-            Searchable result = engine.findBestMatch("смартфон");
-            System.out.println("Лучший результат: " + result.getStringRepresentation());
-        } catch (BestResultNotFound e) {
-            System.out.println("Ошибка поиска: " + e.getMessage());
-        }
-
-        try {
-            Searchable result = engine.findBestMatch("ноутбук");
-            System.out.println("Лучший результат: " + result.getStringRepresentation());
-        } catch (BestResultNotFound e) {
-            System.out.println("Ошибка поиска: " + e.getMessage());
+        System.out.println("Результаты поиска по запросу 'Яблоко':");
+        if (searchResults.isEmpty()) {
+            System.out.println("Ничего не найдено");
+        } else {
+            for (Product p : searchResults) {
+                System.out.println(p);
+            }
         }
     }
 }

@@ -4,8 +4,10 @@ import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.search.SearchEngine;
+import org.skypro.skyshop.search.Searchable;
 
 import java.util.List;
+import java.util.Map;
 
 public class App {
     public static void main(String[] args) {
@@ -14,53 +16,32 @@ public class App {
         basket.addProduct(new SimpleProduct("Яблоко", 50));
         basket.addProduct(new SimpleProduct("Банан", 30));
 
-        basket.printContent();
+        SearchEngine engine = new SearchEngine(5);
 
-        List<Product> removedApples = basket.removeProductsByName("Яблоко");
+        // Заполняем базу данных
+        engine.add(new SimpleProduct("Яблоко", 50));
+        engine.add(new SimpleProduct("Банан", 30));
+        engine.add(new SimpleProduct("Апельсин", 40));
+        engine.add(new SimpleProduct("Ананас", 100));
+        engine.add(new SimpleProduct("Арбуз", 200));
 
-        System.out.println("Удалённые продукты:");
-        if (removedApples.isEmpty()) {
-            for (Product p : removedApples) {
-                System.out.println(p);
-                System.out.println("Список пуст");
-            }
+        String query = "Ан";
+        Map<String, Searchable> results = engine.search(query);
+
+        // Вывод результатов
+        System.out.println("Результаты поиска по запросу '" + query + "':");
+
+        if (results.isEmpty()) {
+            System.out.println("Ничего не найдено.");
         } else {
-                System.out.println("Список пуст");
+            int counter = 1;
+            for (Map.Entry<String, Searchable> entry : results.entrySet()) {
+                System.out.printf("%d. %s → %s%n",
+                        counter++,
+                        entry.getKey(),           // имя объекта
+                        entry.getValue().toString() // строковое представление объекта
+                );
             }
-
-
-        basket.printContent();
-
-        List<Product> removedOranges = basket.removeProductsByName("Апельсин");
-
-        System.out.println("Попытка удалить апельсины:");
-        if (removedOranges.isEmpty()) {
-            System.out.println("Список пуст");
-        } else {
-            for (Product p : removedOranges) {
-                System.out.println(p);
-            }
-        }
-
-        System.out.println("Содержимое корзины после попытки удаления апельсинов:");
-        basket.printContent();
-
-        System.out.println("--- Поиск продуктов ---");
-        SearchEngine searchEngine = new SearchEngine(10);
-
-        searchEngine.add(new SimpleProduct("Яблоко красное", 60));
-        searchEngine.add(new SimpleProduct("Апельсин", 80));
-
-        List<Product> searchResults = searchEngine.search("Яблоко");
-
-        System.out.println("Результаты поиска по запросу 'Яблоко':");
-        if (searchResults.isEmpty()) {
-            for (Product p : searchResults) {
-                System.out.println(p);
-            }
-        } else {
-            System.out.println("Ничего не найдено");
         }
     }
 }
-

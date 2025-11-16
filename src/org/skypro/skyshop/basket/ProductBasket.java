@@ -3,43 +3,37 @@ package org.skypro.skyshop.basket;
 import org.skypro.skyshop.product.Product;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class ProductBasket {
-    private List<Product> basket = new ArrayList<>();
+    private HashMap<String, List<Product>> basket = new HashMap<>();
 
     public void addProduct(Product product) {
-        basket.add(product);
+        String name = product.getName();
+        basket.computeIfAbsent(name, k -> new ArrayList<>()).add(product);
     }
-
 
 
     public void printContent() {
-        double total = 0;
-        int specialCount = 0;
-
-        for (Product product : basket) {
-            System.out.println(product.toString());
-            total += product.getPrice();
-            if (product.isSpecial()) {
-                specialCount++;
+        for (List<Product> productList : basket.values()) {
+            for (Product product : productList) {
+                System.out.println(product);
             }
         }
-        System.out.println("Итого: " + total);
-        System.out.println("Специальных товаров: " + specialCount);
     }
 
-    public List<Product> removeProductsByName(String name) {
-        List<Product> removed = new ArrayList<>();
 
-        for (Product product : basket) {
-            if (product.getName().equals(name)) {
-                removed.add(product);
+        public boolean removeProduct (Product product){
+            String name = product.getName();
+            List<Product> products = basket.get(name);
+            if (products != null) {
+                boolean removed = products.remove(product);
+                if (removed && products.isEmpty()) {
+                    basket.remove(name); // Удаляем ключ, если список пуст
+                }
+                return removed;
             }
+            return false;
         }
-
-        basket.removeAll(removed);
-
-        return removed;
     }
-}

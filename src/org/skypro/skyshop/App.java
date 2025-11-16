@@ -1,33 +1,47 @@
 package org.skypro.skyshop;
 
+import org.skypro.skyshop.basket.ProductBasket;
+import org.skypro.skyshop.product.Product;
+import org.skypro.skyshop.product.SimpleProduct;
+import org.skypro.skyshop.search.SearchEngine;
+import org.skypro.skyshop.search.Searchable;
+
+import java.util.List;
+import java.util.Map;
+
 public class App {
     public static void main(String[] args) {
         ProductBasket basket = new ProductBasket();
 
-        Product apple = new Product("Яблоко", 50);
-        Product banana = new Product("Банан", 30);
-        Product orange = new Product("Апельсин", 40);
-        Product pear = new Product("Груша", 60);
-        Product grape = new Product("Виноград", 70);
-        Product melon = new Product("Арбуз", 200);
+        basket.addProduct(new SimpleProduct("Яблоко", 50));
+        basket.addProduct(new SimpleProduct("Банан", 30));
 
-        basket.addProduct(apple);
-        basket.addProduct(banana);
-        basket.addProduct(orange);
-        basket.addProduct(pear);
-        basket.addProduct(grape);
+        SearchEngine engine = new SearchEngine(5);
 
-        basket.printBasket();
+        // Заполняем базу данных
+        engine.add(new SimpleProduct("Яблоко", 50));
+        engine.add(new SimpleProduct("Банан", 30));
+        engine.add(new SimpleProduct("Апельсин", 40));
+        engine.add(new SimpleProduct("Ананас", 100));
+        engine.add(new SimpleProduct("Арбуз", 200));
 
-        System.out.println("Общая стоимость: " + basket.getTotalCost());
+        String query = "Ан";
+        Map<String, Searchable> results = engine.search(query);
 
-        System.out.println("Есть ли яблоко? " + basket.hasProduct("Яблоко"));
-        System.out.println("Есть ли арбуз? " + basket.hasProduct("Арбуз"));
+        // Вывод результатов
+        System.out.println("Результаты поиска по запросу '" + query + "':");
 
-        basket.clearBasket();
-
-        basket.printBasket();
-        System.out.println("Общая стоимость пустой корзины: " + basket.getTotalCost());
-        System.out.println("Есть ли яблоко в пустой корзине? " + basket.hasProduct("Яблоко"));
+        if (results.isEmpty()) {
+            System.out.println("Ничего не найдено.");
+        } else {
+            int counter = 1;
+            for (Map.Entry<String, Searchable> entry : results.entrySet()) {
+                System.out.printf("%d. %s → %s%n",
+                        counter++,
+                        entry.getKey(),           // имя объекта
+                        entry.getValue().toString() // строковое представление объекта
+                );
+            }
+        }
     }
 }

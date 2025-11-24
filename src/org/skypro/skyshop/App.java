@@ -1,47 +1,52 @@
 package org.skypro.skyshop;
 
-import org.skypro.skyshop.basket.ProductBasket;
-import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.search.SearchEngine;
 import org.skypro.skyshop.search.Searchable;
 
-import java.util.List;
-import java.util.Map;
+import java.util.TreeSet;
+
 
 public class App {
     public static void main(String[] args) {
-        ProductBasket basket = new ProductBasket();
+        SearchEngine searchEngine = new SearchEngine(5);
 
-        basket.addProduct(new SimpleProduct("Яблоко", 50));
-        basket.addProduct(new SimpleProduct("Банан", 30));
+        searchEngine.add(new SimpleProduct("Laptop", 45499));
+        searchEngine.add(new SimpleProduct("Laptop", 454999));
 
-        SearchEngine engine = new SearchEngine(5);
+        searchEngine.add(new SimpleProduct("Smartphone", 31990));
+        searchEngine.add(new SimpleProduct("Tablet", 32490));
 
-        // Заполняем базу данных
-        engine.add(new SimpleProduct("Яблоко", 50));
-        engine.add(new SimpleProduct("Банан", 30));
-        engine.add(new SimpleProduct("Апельсин", 40));
-        engine.add(new SimpleProduct("Ананас", 100));
-        engine.add(new SimpleProduct("Арбуз", 200));
+        Article test = new Article("Как правильно выбрать ноутбук", "На какие критерии обратить внимание ...");
+        searchEngine.add(test);
+        searchEngine.add(new Article("Советы для пользователей смартфонов", "Совет 1: ..."));
+        searchEngine.add(new Article("Планшет против Ноутбук", "Сегодня расскажем вам все за и против..."));
+        searchEngine.add(new Article("Техническое обслуживание ноутбука", "В этой статье расскажем вам ..."));
 
-        String query = "Ан";
-        Map<String, Searchable> results = engine.search(query);
+        searchEngine.add(new Article("A", " А"));
 
-        // Вывод результатов
-        System.out.println("Результаты поиска по запросу '" + query + "':");
 
-        if (results.isEmpty()) {
-            System.out.println("Ничего не найдено.");
-        } else {
-            int counter = 1;
-            for (Map.Entry<String, Searchable> entry : results.entrySet()) {
-                System.out.printf("%d. %s → %s%n",
-                        counter++,
-                        entry.getKey(),           // имя объекта
-                        entry.getValue().toString() // строковое представление объекта
-                );
-            }
+        System.out.println("=== Количество элементов в поисковом движке (без дубликатов) ===");
+        System.out.println(searchEngine.catalog.size());
+
+        System.out.println();
+
+        System.out.println("=== Результаты поиска по запросу 'ноут' (сортировка: длина имени ↓ + алфавит) ===");
+        TreeSet<Searchable> results = (TreeSet<Searchable>) searchEngine.search("ноут");
+
+        for (Searchable item : results) {
+            System.out.println("- " + item.getName());
         }
+        System.out.println();
+
+        System.out.println("=== Результаты поиска по запросу 'смарт' ===");
+        TreeSet<Searchable> tipResults = (TreeSet<Searchable>) searchEngine.search("смарт");
+
+        for (Searchable item : tipResults) {
+            System.out.println("- " + item.getName());
+        }
+        System.out.println();
+
+
     }
 }

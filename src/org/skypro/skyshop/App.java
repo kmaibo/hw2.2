@@ -1,33 +1,46 @@
 package org.skypro.skyshop;
 
+import org.skypro.skyshop.product.SimpleProduct;
+import org.skypro.skyshop.search.SearchEngine;
+import org.skypro.skyshop.search.Searchable;
+
+import java.util.TreeSet;
+
+
 public class App {
     public static void main(String[] args) {
-        ProductBasket basket = new ProductBasket();
+        SearchEngine searchEngine = new SearchEngine(5);
 
-        Product apple = new Product("Яблоко", 50);
-        Product banana = new Product("Банан", 30);
-        Product orange = new Product("Апельсин", 40);
-        Product pear = new Product("Груша", 60);
-        Product grape = new Product("Виноград", 70);
-        Product melon = new Product("Арбуз", 200);
+        searchEngine.add(new SimpleProduct("Ноутбук", 45499));
+        searchEngine.add(new SimpleProduct("Ноутбук", 454999));
 
-        basket.addProduct(apple);
-        basket.addProduct(banana);
-        basket.addProduct(orange);
-        basket.addProduct(pear);
-        basket.addProduct(grape);
+        searchEngine.add(new SimpleProduct("Смартфон", 31990));
+        searchEngine.add(new SimpleProduct("Планшет", 32490));
 
-        basket.printBasket();
+        Article test = new Article("Как правильно выбрать ноутбук", "На какие критерии обратить внимание ...");
+        searchEngine.add(test);
+        searchEngine.add(new Article("Советы для пользователей смартфонов", "Совет 1: ..."));
+        searchEngine.add(new Article("Планшет против Ноутбук", "Сегодня расскажем вам все за и против..."));
+        searchEngine.add(new Article("Техническое обслуживание ноутбука", "В этой статье расскажем вам ..."));
 
-        System.out.println("Общая стоимость: " + basket.getTotalCost());
+        System.out.println("Количество добавленных элементов: " + searchEngine.catalog.size());
 
-        System.out.println("Есть ли яблоко? " + basket.hasProduct("Яблоко"));
-        System.out.println("Есть ли арбуз? " + basket.hasProduct("Арбуз"));
+        System.out.println("=== Результаты поиска по запросу 'ноут'");
+        Searchable[] results =searchEngine.search("ноут");
 
-        basket.clearBasket();
+        for (Searchable item : results) {
+            System.out.println(item.getSearchTerm());
+        }
+        System.out.println();
 
-        basket.printBasket();
-        System.out.println("Общая стоимость пустой корзины: " + basket.getTotalCost());
-        System.out.println("Есть ли яблоко в пустой корзине? " + basket.hasProduct("Яблоко"));
+        System.out.println("=== Результаты поиска по запросу 'смарт' ");
+        Searchable[] tipResults = searchEngine.search("смарт");
+
+        for (Searchable item : tipResults) {
+            System.out.println("- " + item.getSearchTerm());
+        }
+        System.out.println();
+
+
     }
 }

@@ -3,6 +3,7 @@ package org.skypro.skyshop.basket;
 import org.skypro.skyshop.product.Product;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 
@@ -16,11 +17,13 @@ public class ProductBasket {
 
 
     public void printContent() {
-        for (List<Product> productList : basket.values()) {
-            for (Product product : productList) {
-                System.out.println(product);
-            }
-        }
+//        for (List<Product> productList : basket.values()) {
+//            for (Product product : productList) {
+//                System.out.println(product);
+//            }
+//        }
+        basket.values().stream().flatMap(Collection::stream).forEach(System.out::println);
+
     }
 
 

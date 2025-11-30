@@ -1,37 +1,38 @@
 package org.skypro.skyshop.search;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class SearchEngine {
-    public Set<Searchable> catalog; // массив
-    private int currentSize = 0;  // переменная счетчик
+    public Set<Searchable> catalog;
+    private int currentSize = 0;
 
-    public static final Comparator<Searchable> SEARCHABLE_COMPARATOR =
-            (a, b) -> {
-                int lengthDiff = Integer.compare(b.getName().length(), a.getName().length());
-                if (lengthDiff != 0) {
-                    return lengthDiff;
-                }
-                return a.getName().compareTo(b.getName());
-            };
 
     public SearchEngine(int capacity) {
         this.catalog = new HashSet<Searchable>();
     }
 
     public void add(Searchable item) {
-        catalog.add( item);
+        catalog.add(item);
     }
 
-    public Set<Searchable> search(String query) {
-        Set<Searchable> result = new TreeSet<>();
+    public Searchable[] search(String query) {
 
-        for (Searchable item : catalog) {
-            if (item.getName().contains(query)) {
-                result.add(item);
-            }
+        if (query == null || query.trim().isEmpty()) {
+            return new Searchable[0];
         }
-        return result;
+
+        String lowerQuery = query.trim().toLowerCase();
+
+        List<Searchable> results = catalog.stream()
+                .filter(item -> item.getSearchTerm().contains(lowerQuery))
+                .collect(Collectors.toList());
+        results.sort(Comparator.comparing(Searchable::getName));
+
+
+        return results.stream()
+                .limit(5)
+                .toArray(Searchable[]::new);
     }
 
     private int countOccurrences(String text, String sub) {

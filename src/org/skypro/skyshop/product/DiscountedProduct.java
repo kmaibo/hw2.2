@@ -45,15 +45,5 @@ public class DiscountedProduct extends Product {
         return Objects.hash(name);
     }
 
-    @Override
-    public int compareTo(Product other) {
-        // Сначала по длине имени (убывающий порядок)
-        int lengthDiff = Integer.compare(other.name.length(), this.name.length());
-        if (lengthDiff != 0) {
-            return lengthDiff;
-        }
-        // Затем по алфавиту
-        return this.name.compareTo(other.name);
-    }
 
 }

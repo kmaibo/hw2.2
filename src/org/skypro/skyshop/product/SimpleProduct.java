@@ -18,7 +18,7 @@ public class SimpleProduct extends Product {
         return price;
     }
 
-//    @Override
+    @Override
     public boolean isSpecial() {
         return false;
     }

@@ -4,7 +4,7 @@ import org.skypro.skyshop.search.Searchable;
 
 import java.util.Objects;
 
-public abstract class Product implements Searchable, Comparable<Product>{
+public abstract class Product implements Searchable{
     protected String name;
 
     public Product(String name) {
@@ -14,14 +14,6 @@ public abstract class Product implements Searchable, Comparable<Product>{
         this.name = name;
     }
 
-    @Override
-    public int compareTo(Product other) {
-        int lengthDiff = Integer.compare(other.name.length(), this.name.length());
-        if (lengthDiff != 0) {
-            return lengthDiff;
-        }
-        return this.name.compareTo(other.name);
-    }
 
     public String getName() {
         return name;
